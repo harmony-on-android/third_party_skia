@@ -1519,6 +1519,7 @@ void ParagraphImpl::buildClusterPlaceholder(Run& run, size_t runIndex)
             SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
             fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
             fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+            fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGraphemeStart;
         });
     }
 }
@@ -1580,9 +1581,11 @@ void ParagraphImpl::buildClusterTable()
                 SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
                 fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
                 fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+                fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGraphemeStart;
             });
         }
         fCodeUnitProperties[run.textRange().start] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+        fCodeUnitProperties[run.textRange().start] |= SkUnicode::CodeUnitFlags::kGraphemeStart;
 
         run.setClusterRange(runStart, fClusters.size());
         fMaxIntrinsicWidth += run.advance().fX;
